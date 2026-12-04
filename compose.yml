@@ -1,0 +1,58 @@
+name: moscow-events-picker
+
+services:
+  db:
+    image: postgis/postgis:17-3.6
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PG_DB_NAME:-moscow_events}
+      POSTGRES_USER: ${PG_USER_NAME:-postgres}
+      POSTGRES_PASSWORD: ${PG_USER_PASSWORD:-change-me}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - db-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  backend:
+    image: ghcr.io/nelkor/moscow-events:latest
+    restart: unless-stopped
+    environment:
+      PG_HOST: db
+      PG_PORT: "5432"
+      PG_DB_NAME: ${PG_DB_NAME:-moscow_events}
+      PG_USER_NAME: ${PG_USER_NAME:-postgres}
+      PG_USER_PASSWORD: ${PG_USER_PASSWORD:-change-me}
+      SEED_MODE: ${SEED_MODE:-sample}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - db-net
+      - web-net
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - web-net
+
+volumes:
+  db-data:
+
+networks:
+  # БД видна только бэкенду и не имеет выхода наружу
+  db-net:
+    internal: true
+  # фронтенд (nginx) общается только с бэкендом
+  web-net:

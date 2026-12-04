@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подбор события для компании</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Подбор события для компании</h1>
+    <p>Укажите, сколько вас, сколько лет самому младшему и сколько вы готовы потратить на билеты. Мы покажем мероприятия, на которые хватит и мест, и денег.</p>
+  </header>
+
+  <main class="layout">
+    <form id="form" class="panel" novalidate>
+      <div class="field">
+        <label for="people">Число участников</label>
+        <input id="people" name="people" type="number" min="1" step="1" value="4" required>
+      </div>
+
+      <div class="field">
+        <label for="age">Возраст самого младшего, лет</label>
+        <input id="age" name="age" type="number" min="0" max="150" step="1" value="10" required>
+      </div>
+
+      <div class="field">
+        <label for="budget">Общий бюджет на билеты, ₽</label>
+        <input id="budget" name="budget" type="number" min="0" step="1" value="6000" required>
+      </div>
+
+      <details class="more">
+        <summary>Дополнительно</summary>
+
+        <div class="field">
+          <label for="genre">Жанр</label>
+          <select id="genre" name="genre">
+            <option value="">Любой</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sort">Сортировка</label>
+          <select id="sort" name="sort">
+            <option value="starts_at">Сначала ближайшие</option>
+            <option value="price_rub">Сначала дешёвые</option>
+            <option value="-price_rub">Сначала дорогие</option>
+          </select>
+        </div>
+
+        <label class="check">
+          <input id="upcoming" name="upcoming" type="checkbox" checked>
+          <span>Скрыть прошедшие <small id="reference-note"></small></span>
+        </label>
+      </details>
+
+      <p id="form-error" class="error" role="alert" hidden></p>
+
+      <button id="submit" type="submit" disabled>Подобрать события</button>
+    </form>
+
+    <section class="results" aria-live="polite">
+      <p id="status" class="status">Загружаем справочники…</p>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Данные: <a href="/docs">Moscow Events API</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
