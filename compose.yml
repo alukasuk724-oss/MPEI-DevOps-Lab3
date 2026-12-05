@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_DB: ${PG_DB_NAME:-moscow_events}
       POSTGRES_USER: ${PG_USER_NAME:-postgres}
-      POSTGRES_PASSWORD: ${PG_USER_PASSWORD:-change-me}
+      POSTGRES_PASSWORD: ${PG_USER_PASSWORD:-antonl}
     volumes:
       - db-data:/var/lib/postgresql/data
     networks:
@@ -27,7 +27,7 @@ services:
       PG_PORT: "5432"
       PG_DB_NAME: ${PG_DB_NAME:-moscow_events}
       PG_USER_NAME: ${PG_USER_NAME:-postgres}
-      PG_USER_PASSWORD: ${PG_USER_PASSWORD:-change-me}
+      PG_USER_PASSWORD: ${PG_USER_PASSWORD:-antonl}
       SEED_MODE: ${SEED_MODE:-sample}
     depends_on:
       db:
@@ -51,8 +51,6 @@ volumes:
   db-data:
 
 networks:
-  # БД видна только бэкенду и не имеет выхода наружу
   db-net:
     internal: true
-  # фронтенд (nginx) общается только с бэкендом
   web-net:
